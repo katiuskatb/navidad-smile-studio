@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Una sorpresa de Navidad para ti 🎄 | Smile Studio · Dra. Katiuska Terán</title>
+  <meta name="description" content="Dra. Katiuska Terán y Smile Studio tienen una sorpresa mágica de Navidad para ti. ¡Toca la estrella y descubre tu regalo!" />
+
+  <!-- Open Graph / WhatsApp Preview -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Una sorpresa de Navidad para ti 🎄" />
+  <meta property="og:description" content="Toca la estrella y mira qué pasa ✨ · Smile Studio · Dra. Katiuska Terán" />
+  <meta property="og:image" content="https://katiuskatb.github.io/navidad-smile-studio/assets/og-preview.jpg" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Una sorpresa de Navidad para ti 🎄" />
+  <meta name="twitter:description" content="Toca la estrella y mira qué pasa ✨ · Smile Studio" />
+  <meta name="twitter:image" content="https://katiuskatb.github.io/navidad-smile-studio/assets/og-preview.jpg" />
+  <meta name="theme-color" content="#140b1e" />
+
+  <!-- Google Fonts for elegant holiday typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;1,600;1,700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="style.css?v=3" />
+</head>
+<body>
+  <!-- 3D WebGL Scene -->
+  <canvas id="scene" aria-label="Escena navideña 3D interactiva de Smile Studio"></canvas>
+
+  <!-- 2D Fireworks, Sparkles & Glitter Overlay -->
+  <canvas id="fx"></canvas>
+
+  <!-- Top-right quick controls -->
+  <div id="controls">
+    <button id="btn-sound" class="icon-btn" type="button" aria-label="Activar o silenciar sonido" title="Sonido navideño">
+      <span id="sound-icon">🔊</span>
+    </button>
+    <button id="btn-replay" class="icon-btn hidden" type="button" aria-label="Repetir animación" title="Ver de nuevo">
+      <span>↺</span>
+    </button>
+  </div>
+
+  <!-- Stage 1 Intro Header -->
+  <header id="intro" class="overlay-header">
+    <div class="brand-pill">
+      <span class="brand-dot"></span>
+      <span>SMILE STUDIO · CLÍNICA ODONTOLÓGICA</span>
+    </div>
+    <h1 id="intro-title" class="gold-serif">Dra. Katiuska Terán</h1>
+    <p id="intro-sub" class="subtitle">tiene una sorpresa de Navidad <span class="nowrap">para ti 🎄</span></p>
+  </header>
+
+  <!-- Stage 3 Final Message Header -->
+  <section id="msg" class="overlay-header" aria-live="polite">
+    <h1 id="msg-title" class="gold-serif">¡Feliz Navidad!</h1>
+    <p id="msg-body" class="subtitle">
+      Que esta Navidad llene tu hogar de amor, paz y muchas sonrisas. ¡Felices Fiestas!
+    </p>
+    <p id="msg-sign" class="signature">
+      Con cariño, <strong>Dra. Katiuska Terán</strong> · Smile Studio 🦷✨
+    </p>
+  </section>
+
+  <!-- Interactive 3D Target Reticle & Hint Pill -->
+  <button id="ring" type="button" aria-label="Interactuar con la sorpresa">
+    <i></i><i></i>
+  </button>
+  <button id="hint" type="button">
+    <span id="hint-text">Toca la estrella ✨</span>
+  </button>
+
+  <!-- Stage 3 Bottom Sheet -->
+  <aside id="share" aria-label="Tarjeta y opciones para compartir">
+    <div class="share-inner">
+      <!-- Primary Smile Studio Actions -->
+      <div class="action-row">
+        <button id="btn-open-card" class="btn btn-gold" type="button">
+          🎄 Ver tarjeta
+        </button>
+        <a
+          class="btn btn-clinic-wa"
+          href="https://wa.me/584129765615?text=Hola%20Dra.%20Katiuska%20%F0%9F%91%8B%E2%9C%A8%20Vi%20su%20sorpresa%20de%20Navidad%20de%20Smile%20Studio%20y%20me%20gustar%C3%ADa%20agendar%20una%20cita%20%F0%9F%A6%B7%F0%9F%8E%84"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          🦷 Agendar cita
+        </a>
+        <a
+          class="btn btn-insta"
+          href="https://www.instagram.com/smilestudio.clinic/"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <svg viewBox="0 0 24 24" width="15" height="15" fill="currentColor" aria-hidden="true">
+            <path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/>
+          </svg>
+          Instagram
+        </a>
+      </div>
+
+      <!-- Personalize & Share Bar -->
+      <div class="personalize-box">
+        <label for="recipient-input" class="personalize-label">
+          💌 Envíalo dedicado a un paciente, amigo o familiar:
+        </label>
+        <div class="input-row">
+          <input
+            id="recipient-input"
+            type="text"
+            maxlength="32"
+            placeholder="Nombre (opcional)..."
+            autocomplete="off"
+          />
+          <button id="btn-whatsapp" class="btn btn-wa" type="button" title="Compartir por WhatsApp">
+            WhatsApp
+          </button>
+          <button id="btn-copy" class="btn btn-copy" type="button" title="Copiar enlace">
+            Copiar
+          </button>
+        </div>
+        <div id="copy-toast" class="copy-toast" role="status" aria-live="polite"></div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- Keepsake Christmas Card Modal -->
+  <div id="card-modal" class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-title" hidden>
+    <div class="modal-backdrop" id="modal-backdrop"></div>
+    <div class="modal-content">
+      <button id="btn-close-card" class="modal-close" type="button" aria-label="Cerrar tarjeta">✕</button>
+      <h2 id="modal-title" class="sr-only">Tarjeta Navideña de Smile Studio · Dra. Katiuska Terán</h2>
+      <div class="card-frame">
+        <img
+          src="assets/tarjeta-smile-studio.jpg"
+          alt="¡Feliz Navidad! de parte de la Dra. Katiuska Terán - Smile Studio"
+          loading="lazy"
+        />
+      </div>
+      <div class="modal-actions">
+        <a
+          href="assets/tarjeta-smile-studio.jpg"
+          download="Feliz-Navidad-Smile-Studio.jpg"
+          class="btn btn-gold"
+        >
+          ⬇️ Guardar tarjeta
+        </a>
+        <a
+          href="https://wa.me/584129765615?text=Hola%20Dra.%20Katiuska%20%F0%9F%91%8B%E2%9C%A8%20Vi%20su%20sorpresa%20de%20Navidad%20de%20Smile%20Studio%20y%20me%20gustar%C3%ADa%20agendar%20una%20cita%20%F0%9F%A6%B7%F0%9F%8E%84"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="btn btn-clinic-wa"
+        >
+          🦷 Agendar cita
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://unpkg.com/three@0.169.0/build/three.module.js"
+      }
+    }
+  </script>
+  <script type="module" src="app.js?v=3"></script>
+</body>
+</html>
